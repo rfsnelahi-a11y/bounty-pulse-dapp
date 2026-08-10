@@ -10,6 +10,12 @@
   <button onclick="sortToggle()">Sort by Highest Budget</button>
   <div id="bountyList"></div>
 
+  <hr>
+  <h2>My Withdrawable Balance</h2>
+  <div id="balanceDisplay">Not connected</div>
+  <button onclick="claimFunds()">Claim Funds</button>
+  <button onclick="showBalance()">Refresh Balance</button>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.0/ethers.umd.min.js"></script>
   <script src="app.js"></script>
 </body>
