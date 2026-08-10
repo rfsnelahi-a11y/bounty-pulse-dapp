@@ -1,0 +1,991 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+    font-family: "DM Sans", sans-serif;
+
+    color: #f5f5f5;
+    background: #08090c;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 12% 8%,
+            rgba(99, 102, 241, 0.16),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 88% 18%,
+            rgba(168, 85, 247, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(14, 165, 233, 0.08),
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #08090c 0%,
+            #0b0c11 50%,
+            #08090c 100%
+        );
+
+    color: #f5f5f5;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
+
+    z-index: -1;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+
+    background: rgba(8,9,12,0.72);
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.logo-mark {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #c7d2fe 50%,
+            #a5b4fc 100%
+        );
+
+    color: #08090c;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+
+    box-shadow:
+        0 8px 30px rgba(165,180,252,0.18);
+}
+
+.logo-text {
+    font-family: "Manrope", sans-serif;
+
+    font-weight: 800;
+    font-size: 20px;
+
+    letter-spacing: -0.6px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding:
+        105px
+        24px
+        65px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 13px;
+
+    border: 1px solid rgba(165,180,252,0.16);
+
+    border-radius: 999px;
+
+    background: rgba(99,102,241,0.06);
+
+    color: #a5b4fc;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    margin: 0;
+
+    max-width: 900px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: clamp(
+        46px,
+        7vw,
+        78px
+    );
+
+    line-height: 0.98;
+
+    letter-spacing: -4px;
+
+    font-weight: 800;
+}
+
+.hero h1 span {
+    background:
+        linear-gradient(
+            100deg,
+            #ffffff 0%,
+            #c4b5fd 48%,
+            #93c5fd 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.hero p {
+    max-width: 650px;
+
+    margin:
+        28px
+        0
+        0;
+
+    color: #969daa;
+
+    font-size: 18px;
+
+    line-height: 1.75;
+}
+
+
+/* =========================================================
+   WALLET PANEL
+========================================================= */
+
+.wallet-panel {
+    max-width: 1200px;
+
+    margin: 0 auto 40px;
+
+    padding: 0 24px;
+}
+
+.wallet-card {
+    min-height: 92px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding:
+        22px
+        26px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.055),
+            rgba(255,255,255,0.018)
+        );
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,0.22);
+}
+
+.wallet-label {
+    color: #737b89;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.wallet-address {
+    margin-top: 7px;
+
+    font-family: monospace;
+
+    font-size: 14px;
+
+    color: #ffffff;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.container {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding:
+        0
+        24px
+        120px;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.section-title {
+    margin:
+        60px
+        0
+        24px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 28px;
+
+    letter-spacing: -1px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   CARD GRID
+========================================================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+    position: relative;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.06),
+            rgba(255,255,255,0.018)
+        );
+
+    border-radius: 22px;
+
+    padding: 32px;
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,0.25);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(255,255,255,0.12);
+
+    box-shadow:
+        0 28px 85px rgba(0,0,0,0.32);
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 28px;
+    right: 28px;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,0.15),
+            transparent
+        );
+}
+
+.card h3 {
+    margin:
+        0
+        0
+        8px;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 21px;
+
+    letter-spacing: -0.5px;
+
+    color: #ffffff;
+}
+
+.card-description {
+    margin:
+        8px
+        0
+        28px;
+
+    color: #8f96a3;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #c7cad1;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.1px;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.09);
+
+    background:
+        rgba(0,0,0,0.25);
+
+    color: #ffffff;
+
+    border-radius: 12px;
+
+    padding:
+        14px
+        15px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #5f6673;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color:
+        rgba(255,255,255,0.14);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color:
+        rgba(165,180,252,0.7);
+
+    background:
+        rgba(0,0,0,0.34);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(99,102,241,0.11);
+}
+
+select {
+    appearance: none;
+
+    background-image:
+        linear-gradient(45deg, transparent 50%, #858b98 50%),
+        linear-gradient(135deg, #858b98 50%, transparent 50%);
+
+    background-position:
+        calc(100% - 18px) 50%,
+        calc(100% - 13px) 50%;
+
+    background-size:
+        5px 5px,
+        5px 5px;
+
+    background-repeat: no-repeat;
+
+    padding-right: 40px;
+}
+
+textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+
+/* =========================================================
+   PREMIUM FILE UPLOAD
+========================================================= */
+
+input[type="file"] {
+    width: 100%;
+
+    min-height: 100px;
+
+    padding:
+        30px
+        18px;
+
+    border:
+        1px dashed
+        rgba(255,255,255,0.17);
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,0.025);
+
+    color: #858c99;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+input[type="file"]:hover {
+    border-color:
+        rgba(165,180,252,0.48);
+
+    background:
+        rgba(165,180,252,0.035);
+
+    box-shadow:
+        0 10px 35px
+        rgba(99,102,241,0.06);
+}
+
+input[type="file"]:focus {
+    border-color:
+        rgba(165,180,252,0.7);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(99,102,241,0.10);
+}
+
+
+/* Firefox / Chromium file selector button */
+
+input[type="file"]::file-selector-button {
+    margin-right: 14px;
+
+    padding:
+        10px
+        15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+
+    border-radius: 9px;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: #ffffff;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background:
+        rgba(255,255,255,0.14);
+
+    border-color:
+        rgba(255,255,255,0.16);
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+    border: 0;
+
+    border-radius: 12px;
+
+    padding:
+        13px
+        18px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    width: 100%;
+
+    min-height: 48px;
+
+    margin-top: 6px;
+
+    color: #08090c;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff 0%,
+            #e0e7ff 50%,
+            #c7d2fe 100%
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(165,180,252,0.08);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(165,180,252,0.18);
+}
+
+.btn-connect {
+    min-height: 44px;
+
+    padding:
+        11px
+        17px;
+
+    color: #ffffff;
+
+    background:
+        rgba(255,255,255,0.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.10);
+}
+
+.btn-connect:hover {
+    background:
+        rgba(255,255,255,0.12);
+
+    border-color:
+        rgba(255,255,255,0.15);
+}
+
+
+/* =========================================================
+   STATUS BOX
+========================================================= */
+
+.status {
+    margin-top: 16px;
+
+    padding:
+        12px
+        14px;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.06);
+
+    border-radius: 11px;
+
+    background:
+        rgba(255,255,255,0.035);
+
+    color: #a8afbc;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   CID DISPLAY
+========================================================= */
+
+.cid {
+    margin-top: 10px;
+
+    padding: 11px;
+
+    border-radius: 9px;
+
+    background:
+        rgba(0,0,0,0.25);
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    word-break: break-all;
+
+    color: #c4b5fd;
+}
+
+
+/* =========================================================
+   HIDDEN
+========================================================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #08090c;
+}
+
+::-webkit-scrollbar-thumb {
+    background:
+        rgba(255,255,255,0.12);
+
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background:
+        rgba(255,255,255,0.20);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 70px;
+
+        padding:
+            0
+            20px;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding:
+            70px
+            20px
+            45px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+
+        letter-spacing: -2.5px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .wallet-panel {
+        padding:
+            0
+            20px;
+    }
+
+    .wallet-card {
+        padding: 20px;
+
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .container {
+        padding:
+            0
+            20px
+            80px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 26px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .logo-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo-text {
+        font-size: 17px;
+    }
+
+    .btn-connect {
+        padding:
+            10px
+            12px;
+
+        font-size: 12px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    input[type="file"] {
+        padding:
+            24px
+            14px;
+
+        min-height: 95px;
+    }
+
+}

@@ -1,0 +1,13 @@
+BountyPulse Test Bounty
+
+Title:
+Build a Web3 Landing Page
+
+Description:
+Create a modern responsive landing page for a Web3 project.
+
+Budget:
+0.1 ETH
+
+Deadline:
+7 days
