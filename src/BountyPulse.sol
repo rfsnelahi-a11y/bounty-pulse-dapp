@@ -7,9 +7,9 @@ pragma solidity ^0.8.20;
  *         percentage-based fee processing, pull-payment payouts, and dispute resolution.
  */
 contract BountyPulse {
-    // ==========================================
+    
     // ENUMS & STRUCTS
-    // ==========================================
+    
     enum Role { None, Arbiter, Client, Freelancer }
     enum BountyStatus { Open, Locked, Submitted, Resolved, Disputed }
 
@@ -37,9 +37,9 @@ contract BountyPulse {
         string ipfsWorkFileHash;
     }
 
-    // ==========================================
+    
     // STATE VARIABLES
-    // ==========================================
+    
     address public immutable arbiter;
     uint256 public bountyCount;
 
@@ -48,9 +48,9 @@ contract BountyPulse {
     mapping(uint256 => Bid[]) public bountyBids;
     mapping(address => uint256) public withdrawableBalances;
 
-    // ==========================================
+    
     // EVENTS (Crucial for Checkpoint 5 Real-Time Sync)
-    // ==========================================
+   
     event UserRegistered(address indexed userAddress, string name, Role role);
     event BountyPosted(uint256 indexed bountyId, address indexed client, uint256 maxBudget);
     event BidSubmitted(uint256 indexed bountyId, address indexed freelancer, uint256 proposedPrice);
@@ -61,9 +61,9 @@ contract BountyPulse {
     event DisputeResolved(uint256 indexed bountyId, bool freelancerAtFault);
     event FundsClaimed(address indexed user, uint256 amount);
 
-    // ==========================================
+    
     // CUSTOM ERRORS (Gas-Optimized)
-    // ==========================================
+    
     error AlreadyRegistered();
     error NotRegistered();
     error UnauthorizedRole(Role requiredRole);
@@ -76,9 +76,9 @@ contract BountyPulse {
     error BidNotFound();
     error NotBountyOwner();
 
-    // ==========================================
+    
     // MODIFIERS
-    // ==========================================
+    
     modifier onlyRegistered() {
         if (!users[msg.sender].isRegistered) revert NotRegistered();
         _;
@@ -89,9 +89,9 @@ contract BountyPulse {
         _;
     }
 
-    // ==========================================
+    
     // CONSTRUCTOR
-    // ==========================================
+    
     constructor() {
         arbiter = msg.sender;
         users[msg.sender] = User({
@@ -104,9 +104,9 @@ contract BountyPulse {
         emit UserRegistered(msg.sender, "Platform Arbiter", Role.Arbiter);
     }
 
-    // ==========================================
+    
     // 2.1 REGISTRATION
-    // ==========================================
+    
     function registerUser(string memory _name, Role _role, string memory _ipfsAvatarHash) external {
         if (users[msg.sender].isRegistered) revert AlreadyRegistered();
         require(_role == Role.Client || _role == Role.Freelancer, "Invalid Role");
@@ -124,9 +124,9 @@ contract BountyPulse {
         emit UserRegistered(msg.sender, _name, _role);
     }
 
-    // ==========================================
+    
     // 2.2 CORE APPLICATION LOGIC
-    // ==========================================
+    
 
     // 1. Post a Bounty
     function postBounty(uint256 _maxBudget, string memory _ipfsDetailsHash) external onlyRole(Role.Client) {
